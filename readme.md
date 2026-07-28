@@ -2,16 +2,27 @@
 
 An AI-powered onboarding assistant that answers employee questions using a company's own policy documents. Built with a Retrieval-Augmented Generation (RAG) pipeline, so answers are grounded in the actual uploaded document rather than the LLM's general knowledge.
 
-🔗 **Live demo**: https://company-policy-bot.streamlit.app/
-🔗 **GitHub**: https://github.com/KhushiKumari27X/ai-onboarding-assistant-rag
+🔗 **Live Demo:** https://company-policy-bot.streamlit.app/
+
+🔗 **GitHub:** https://github.com/KhushiKumari27X/ai-onboarding-assistant-rags
 
 ## Demo
 
-### Chat interface
-![Chat screenshot](path/to/chat-screenshot.png)
+### Chat Interface
 
-### Employee context + personalized response
-![Sidebar screenshot](path/to/sidebar-screenshot.png)
+![Chat Interface](assets/main.png)
+
+---
+
+### Employee Context + Personalized Response
+
+![Employee Context](assets/side.png)
+
+---
+
+### LangSmith Tracing
+
+![LangSmith](assets/LangSmith.png)
 
 ## Problem it solves
 
@@ -19,7 +30,7 @@ New employees often spend hours digging through scattered HR documents to find b
 
 ## Architecture
 
-![Architecture diagram](path/to/architecture-diagram.png)
+![Architecture](assets/Architecture.png)
 
 1. User uploads a company policy PDF via the sidebar
 2. The document is chunked and converted into embeddings (Hugging Face `all-MiniLM-L6-v2`, runs locally, no external API cost)
