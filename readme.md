@@ -4,7 +4,7 @@ An AI-powered onboarding assistant that answers employee questions using a compa
 
 🔗 **Live Demo:** https://company-policy-bot.streamlit.app/
 
-🔗 **GitHub:** https://github.com/KhushiKumari27X/ai-onboarding-assistant-rags
+🔗 **GitHub:** https://github.com/KhushiKumari27X/ai-onboarding-assistant-rag
 
 ## Demo
 
