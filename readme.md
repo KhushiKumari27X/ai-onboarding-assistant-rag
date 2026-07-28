@@ -1,23 +1,36 @@
-# AI Onboarding Assistant (RAG-based)
+# RAG-Based AI Onboarding Chatbot
 
 An AI-powered onboarding assistant that answers employee questions using a company's own policy documents. Built with a Retrieval-Augmented Generation (RAG) pipeline, so answers are grounded in the actual uploaded document rather than the LLM's general knowledge.
+
+🔗 **Live demo**: https://company-policy-bot.streamlit.app/
+🔗 **GitHub**: https://github.com/KhushiKumari27X/ai-onboarding-assistant-rag
+
+## Demo
+
+### Chat interface
+![Chat screenshot](path/to/chat-screenshot.png)
+
+### Employee context + personalized response
+![Sidebar screenshot](path/to/sidebar-screenshot.png)
 
 ## Problem it solves
 
 New employees often spend hours digging through scattered HR documents to find basic policy answers. This assistant lets an organization upload its own policy PDF and get instant, personalized, accurate answers — reducing onboarding friction and preventing incorrect, hallucinated answers to compliance-sensitive questions.
 
-## How it works
+## Architecture
+
+![Architecture diagram](path/to/architecture-diagram.png)
 
 1. User uploads a company policy PDF via the sidebar
 2. The document is chunked and converted into embeddings (Hugging Face `all-MiniLM-L6-v2`, runs locally, no external API cost)
-3. Embeddings are stored in a local ChromaDB vector store
+3. Embeddings are stored in a local ChromaDB vector store, isolated per session
 4. When a user asks a question, the most relevant chunks are retrieved and passed to the LLM (Groq, `llama-3.3-70b-versatile`) along with the employee's context
 5. The assistant responds with an answer grounded in the retrieved policy text, personalized to the employee's role and department
+6. Every step is traced via LangSmith for latency, token usage, and cost monitoring
 
-## Architecture
-User Query → Retriever (ChromaDB) → Prompt (system + employee context + retrieved policy) → LLM (Groq) → Response
+7. User Query → Retriever (ChromaDB) → Prompt (system + employee context + retrieved policy) → LLM (Groq) → Response
 
-## Tech stack
+8. ## Tech stack
 
 - **LangChain** — orchestration of the RAG pipeline
 - **ChromaDB** — vector store for policy document embeddings
@@ -35,24 +48,8 @@ User Query → Retriever (ChromaDB) → Prompt (system + employee context + retr
 - Grounded answers — the assistant explicitly says when information isn't in the uploaded document, rather than guessing
 - Full observability via LangSmith (latency, token usage, cost per query)
 
-## Setup
 
-```bash
-git clone <your-repo-url>
-cd <repo-folder>
-python -m venv venv
-venv\Scripts\activate      # Windows
-pip install -r requirements.txt
-```
-
-Create a `.env` file 
-
-Run the app:
-```bash
-streamlit run app.py
-```
-
-Upload a company policy PDF in the sidebar and start asking questions.
+Upload a company policy PDF in the sidebar and start asking questions. A sample policy document (`data/sample_company_policy.pdf`) is included for quick testing
 
 ## Known limitations / future improvements
 
@@ -61,6 +58,3 @@ Upload a company policy PDF in the sidebar and start asking questions.
 - Currently single-document per session; a future version could support querying across multiple uploaded documents
 - No streaming response yet (uses a single blocking LLM call) — could be added for a more responsive feel on longer answers
 
-## Demo
-
-*(screenshot )
