@@ -41,7 +41,7 @@ New employees often spend hours digging through scattered HR documents to find b
 
 7. User Query → Retriever (ChromaDB) → Prompt (system + employee context + retrieved policy) → LLM (Groq) → Response
 
-8. ## Tech stack
+## Tech stack
 
 - **LangChain** — orchestration of the RAG pipeline
 - **ChromaDB** — vector store for policy document embeddings
